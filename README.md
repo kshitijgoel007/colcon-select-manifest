@@ -13,7 +13,7 @@ The discovery process prioritizes packages located in the `./src` directory. If 
 ## Installation
 
 ```bash
-pip install colcon-select-manifest
+pip install git+https://github.com/kshitijgoel007/colcon-select-manifest.git
 ```
 
 ## Usage
