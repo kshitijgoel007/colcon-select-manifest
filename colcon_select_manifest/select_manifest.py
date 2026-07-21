@@ -27,8 +27,9 @@ class SelectManifestDiscovery(PackageDiscoveryExtensionPoint):
 
     # accept with_default / future kwargs from newer colcon-core
     def add_arguments(self, *, parser, with_default: bool = True, **_):
-        g = parser.add_argument_group("Discovery by manifest (custom)")
-        g.add_argument(
+        # colcon passes an argument group here, not the parser itself, so add
+        # the argument directly: argparse forbids nesting argument groups
+        parser.add_argument(
             "--select-manifest",
             choices=["ros", "generic", "all"],
             default=None,

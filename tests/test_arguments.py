@@ -30,6 +30,15 @@ def test_add_arguments_tolerates_extra_keyword_arguments():
     assert parser.parse_args(['--select-manifest', 'ros']).select_manifest == 'ros'
 
 
+def test_add_arguments_works_on_an_argument_group():
+    # colcon passes an argument group as `parser`, and argparse refuses to
+    # nest argument groups
+    parser = argparse.ArgumentParser()
+    group = parser.add_argument_group('Discovery arguments')
+    SelectManifestDiscovery().add_arguments(parser=group, with_default=True)
+    assert parser.parse_args(['--select-manifest', 'all']).select_manifest == 'all'
+
+
 def test_prepare_arguments_stores_the_mode(extension):
     extension.prepare_arguments(args=argparse.Namespace(select_manifest='ros'))
     assert extension._mode == 'ros'

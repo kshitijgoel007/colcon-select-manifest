@@ -39,6 +39,21 @@ def test_entry_point_is_registered_and_loadable():
     assert matches[0].load() is SelectManifestDiscovery
 
 
+def test_colcon_can_register_the_argument():
+    # regression: add_arguments() used to create a nested argument group,
+    # which argparse rejects, so colcon swallowed the extension and then
+    # failed with 'unrecognized arguments: --select-manifest'
+    import argparse
+
+    from colcon_core.package_discovery import \
+        add_package_discovery_arguments
+
+    parser = argparse.ArgumentParser()
+    add_package_discovery_arguments(parser)
+    assert parser.parse_args(
+        ['--select-manifest', 'all']).select_manifest == 'all'
+
+
 def test_extension_is_instantiated_by_colcon():
     from colcon_core.package_discovery import \
         get_package_discovery_extensions
