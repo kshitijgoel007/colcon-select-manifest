@@ -5,6 +5,7 @@ from colcon_core.package_discovery import PackageDiscoveryExtensionPoint
 from colcon_core.package_identification import (
     identify,
     get_package_identification_extensions,
+    IgnoreLocationException,
 )
 from colcon_core.plugin_system import satisfies_version
 
@@ -78,7 +79,12 @@ class SelectManifestDiscovery(PackageDiscoveryExtensionPoint):
         exts = get_package_identification_extensions()
         descriptors = set()
         for path in sorted(selected):
-            desc = identify(path=path, extensions=exts)
+            try:
+                desc = identify(path=path, extensions=exts)
+            except IgnoreLocationException:
+                # COLCON_IGNORE / ambiguous identification: skip this path
+                # instead of aborting the whole discovery run
+                continue
             if desc:
                 descriptors.add(desc)
 
